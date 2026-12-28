@@ -34,6 +34,38 @@ header h2 {
   color: #d8b878;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 55px;
+  height: 55px;
+  border: 2px solid #d8b878;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #d8b878;
+  font-size: 30px;
+}
+
+.brand-text h2 {
+  color: #d8b878;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.brand-text span {
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+
 nav a {
   color: white;
   text-decoration: none;
@@ -119,6 +151,64 @@ footer a {
 }
 
 @media(max-width:600px) {
+
+/* PRICING DESIGN */
+
+.pricing-section {
+  background: #f4f0e7;
+  padding: 70px 8%;
+}
+
+.pricing-section h2 {
+  color: #172b25;
+}
+
+.pricing-container {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin: 35px 0;
+}
+
+.price-category {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border-top: 5px solid #d8b878;
+  box-shadow: 0 5px 20px #00000010;
+}
+
+.price-category h3 {
+  color: #172b25;
+  font-size: 23px;
+  margin-bottom: 25px;
+}
+
+.women-price {
+  border-top-color: #a45d73;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.price-item strong {
+  color: #a47c39;
+  white-space: nowrap;
+}
+
+.price-note {
+  color: #666;
+  font-size: 13px;
+  margin: 20px 0;
+}
+
   .hero h1 {
     font-size: 34px;
   }
@@ -128,15 +218,29 @@ footer a {
 
 <body>
 
+
 <header>
-  <h2>MAMTA TAILORS</h2>
+  <a href="#home" class="brand">
+
+    <div class="logo-icon">✂</div>
+
+    <div class="brand-text">
+      <h2>MAMTA TAILORS</h2>
+      <span>THE ART OF PERFECT FIT</span>
+    </div>
+
+  </a>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
-    <a href="#services">Services</a>
+    <a href="#men">Men</a>
+    <a href="#women">Women</a>
+    <a href="#pricing">Pricing</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
+
 
 <div class="hero" id="home">
   <h1>Perfect Fit. Perfect Style.</h1>
@@ -191,6 +295,103 @@ footer a {
 
 <section id="contact" class="about">
   <h2>Contact Us</h2>
+
+<!-- PRICING SECTION -->
+
+<section id="pricing" class="pricing-section">
+
+  <h2>Our Tailoring Price List</h2>
+
+  <p>Premium stitching at reasonable prices.</p>
+
+  <div class="pricing-container">
+
+    <div class="price-category">
+
+      <h3>Men's Collection</h3>
+
+      <div class="price-item">
+        <span>Men's Suit</span>
+        <strong>₹3500+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Shirt Stitching</span>
+        <strong>₹450+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Trouser Stitching</span>
+        <strong>₹500+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Blazer Stitching</span>
+        <strong>₹2500+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Kurta Stitching</span>
+        <strong>₹700+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Alterations</span>
+        <strong>₹100+</strong>
+      </div>
+
+    </div>
+
+    <div class="price-category women-price">
+
+      <h3>Women's Collection</h3>
+
+      <div class="price-item">
+        <span>Salwar Suit</span>
+        <strong>₹500+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Blouse Stitching</span>
+        <strong>₹450+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Kurti Stitching</span>
+        <strong>₹500+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Lehenga Stitching</span>
+        <strong>₹700+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Gown Stitching</span>
+        <strong>₹700+</strong>
+      </div>
+
+      <div class="price-item">
+        <span>Alterations</span>
+        <strong>₹100+</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <p class="price-note">
+    *Prices are starting prices. Final cost depends
+    on fabric, design and stitching requirements.
+  </p>
+
+  <a class="btn"
+     href="https://wa.me/919587105880">
+     Enquire About Prices
+  </a>
+
+</section>
+
   <p>Visit our shop or contact us on WhatsApp.</p>
   <br>
   <p>Phone: +91 9587105880</p>
