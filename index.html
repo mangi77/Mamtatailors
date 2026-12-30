@@ -2,179 +2,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAMTA TAILORS </title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#faf8f3;color:#29251f}
-header{background:#25221e;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:27px;color:#dfb978;font-weight:bold}
-.logo span{font-size:30px}
-nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
-nav a:hover{color:#dfb978}
-.hero{height:530px;background:linear-gradient(#0007,#0007),url('https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=1400') center/cover;display:grid;place-items:center;text-align:center;color:white;padding:20px}
-.hero h1{font-size:48px;margin-bottom:18px}
-.hero p{font-size:19px;margin-bottom:25px}
-.btn{background:#bd9154;color:white;padding:13px 25px;text-decoration:none;display:inline-block;border-radius:4px;margin:5px}
-.btn:hover{background:#916b3d}
-section{padding:65px 8%;text-align:center}
-h2{font-size:32px;margin-bottom:15px}
-.sub{color:#777;margin-bottom:35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.card{background:white;border-radius:8px;padding:18px;box-shadow:0 3px 14px #0001}
-.card img{width:100%;height:200px;object-fit:cover;border-radius:5px}
-.card h3{color:#a77a42;margin:15px 0 10px}
-.card p{line-height:1.6;color:#666}
-.men{background:#f0ebe3}
-.women{background:#faf8f3}
-.price{font-size:20px;color:#a77a42;font-weight:bold;margin:12px}
-.about{max-width:800px;margin:auto;line-height:1.8}
-.contact{background:#25221e;color:white}
-.contact a{color:#e4bd81}
-footer{background:#171512;color:white;padding:25px;text-align:center}
-@media(max-width:700px){
-header{justify-content:center;gap:15px}
-nav{text-align:center}
-nav a{display:inline-block;margin:7px}
-.hero h1{font-size:34px}
-}
-</style>
+    <title>Mamta Tailors - Admin Portal</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-<div class="logo"><span>✂</span> MAMTA TAILORS</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#men">Men</a>
-<a href="#women">Women</a>
-<a href="pricing.html">Pricing</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
+<div class="app">
 
-<div class="hero" id="home">
-<div>
-<h1>Perfect Fit. Perfect Style.</h1>
-<p>Premium Custom Tailoring for Men & Women</p>
-<a href="pricing.html" class="btn">View Our Prices</a>
-<a href="#contact" class="btn">Book Appointment</a>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>✂ Mamta Tailors</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="#" class="active" onclick="showPage('dashboard', this)">
+            🏠 Dashboard
+        </a>
+
+        <a href="#" onclick="showPage('orders', this)">
+            📋 Orders
+        </a>
+
+        <a href="#" onclick="showPage('customers', this)">
+            👥 Customers
+        </a>
+
+        <a href="#" onclick="showPage('measurements', this)">
+            📏 Measurements
+        </a>
+
+        <a href="#" onclick="showPage('payments', this)">
+            💰 Payments
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2 id="page-title">Dashboard</h2>
+            <div>Admin Panel 👤</div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+
+            <h2>Welcome Back! 👋</h2>
+            <p>Here's your tailoring shop overview.</p>
+
+            <div class="stats">
+
+                <div class="card">
+                    <h3>Total Orders</h3>
+                    <h1 id="totalOrders">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Pending Orders</h3>
+                    <h1 id="pendingOrders">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Completed Orders</h3>
+                    <h1 id="completedOrders">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Total Balance</h3>
+                    <h1 id="totalBalance">₹0</h1>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Recent Orders</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Garment</th>
+                                <th>Delivery</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrders"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ORDERS -->
+        <section id="orders" class="page hidden">
+
+            <div class="section-heading">
+                <h2>Manage Orders</h2>
+                <button onclick="showPage('add-order')">
+                    + New Order
+                </button>
+            </div>
+
+            <div class="panel">
+                <input
+                    type="text"
+                    id="searchOrder"
+                    placeholder="Search customer or order..."
+                    oninput="renderOrders()"
+                >
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Garment</th>
+                                <th>Total</th>
+                                <th>Balance</th>
+                                <th>Delivery Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ADD ORDER -->
+        <section id="add-order" class="page hidden">
+
+            <h2>Create New Order</h2>
+
+            <div class="panel">
+
+                <form id="orderForm">
+
+                    <label>Customer Name</label>
+                    <input type="text" id="customerName" required>
+
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" required>
+
+                    <label>Garment Type</label>
+                    <select id="garment" required>
+                        <option value="">Select Garment</option>
+                        <option>Shirt</option>
+                        <option>Pant</option>
+                        <option>Suit</option>
+                        <option>Blouse</option>
+                        <option>Salwar Suit</option>
+                        <option>Kurta</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label>Total Price (₹)</label>
+                    <input type="number" id="price" min="0" step="0.01" required>
+
+                    <label>Advance Payment (₹)</label>
+                    <input type="number" id="advance" min="0" step="0.01" value="0" required>
+
+                    <label>Delivery Date</label>
+                    <input type="date" id="deliveryDate" required>
+
+                    <button type="submit">Save Order</button>
+
+                    <button type="button" class="secondary"
+                        onclick="showPage('orders')">
+                        Cancel
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMERS -->
+        <section id="customers" class="page hidden">
+            <h2>Customer Management</h2>
+            <div class="panel">
+                <p>Your customer information will be available here.</p>
+                <p>Customers are automatically added when you create orders.</p>
+                <div id="customerList"></div>
+            </div>
+        </section>
+
+
+        <!-- MEASUREMENTS -->
+        <section id="measurements" class="page hidden">
+            <h2>Customer Measurements</h2>
+            <div class="panel">
+                <p>Next, we'll add measurement records for:</p>
+                <ul>
+                    <li>Chest</li>
+                    <li>Waist</li>
+                    <li>Shoulder</li>
+                    <li>Sleeve</li>
+                    <li>Length</li>
+                    <li>Hip</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- PAYMENTS -->
+        <section id="payments" class="page hidden">
+            <h2>Payment Management</h2>
+            <div class="panel">
+                <p>Track customer advances, outstanding balances and payments.</p>
+                <div id="paymentList"></div>
+            </div>
+        </section>
+
+    </main>
+
 </div>
-</div>
 
-<section id="about">
-<h2>Welcome to MAMTA TAILORS </h2>
-<p class="sub">Your Style, Our Craftsmanship</p>
-<div class="about">
-We provide premium custom stitching and professional
-tailoring services for men and women. From formal suits
-to traditional Indian outfits, we make clothes that fit
-your personality and style perfectly.
-</div>
-</section>
-
-<section class="men" id="men">
-<h2>Men's Stitching Collection</h2>
-<p class="sub">Professional stitching for modern gentlemen</p>
-<div class="grid">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600">
-<h3>Men's Shirt</h3>
-<p>Formal and casual custom shirts.</p>
-<div class="price">₹450 onwards</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600">
-<h3>Men's Pant</h3>
-<p>Formal and casual trousers.</p>
-<div class="price">₹500 onwards</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600">
-<h3>Men's Suit</h3>
-<p>Premium custom-made suits.</p>
-<div class="price">₹3,500 onwards</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600">
-<h3>Kurta Pajama</h3>
-<p>Traditional Indian custom outfits.</p>
-<div class="price">₹700 onwards</div>
-</div>
-
-</div>
-</section>
-
-<section class="women" id="women">
-<h2>Women's Stitching Collection</h2>
-<p class="sub">Beautiful designs and perfect fitting</p>
-<div class="grid">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600">
-<h3>Blouse Stitching</h3>
-<p>Designer, simple and custom blouses.</p>
-<div class="price">₹450 onwards</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600">
-<h3>Salwar Suit</h3>
-<p>Traditional salwar and kameez stitching.</p>
-<div class="price">₹500 onwards</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
-     alt="Beautiful Indian traditional lehenga"
-     onerror="this.src='https://placehold.co/600x400/f0ebe3/8b653b?text=Lehenga+Collection'">
-<h3>Lehenga</h3>
-<p>Custom festive and bridal outfits.</p>
-<div class="price">₹700 onwards</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600">
-<h3>Kurti Stitching</h3>
-<p>Modern and traditional kurti designs.</p>
-<div class="price">₹500 onwards</div>
-</div>
-
-</div>
-</section>
-
-<section>
-<h2>Why Choose Us?</h2>
-<div class="grid">
-<div class="card"><h3>✂ Expert Tailors</h3><p>Experienced craftsmanship.</p></div>
-<div class="card"><h3>♛ Perfect Fitting</h3><p>Custom measurements.</p></div>
-<div class="card"><h3>★ Quality Work</h3><p>Attention to every detail.</p></div>
-</div>
-</section>
-
-<section class="contact" id="contact">
-<h2>Contact Our Shop</h2>
-<p>📍 Near sanjay park, ward no. 16, Pilibanga</p>
-<p>📞 +91 9587105880</p>
-<p>✉ mangiv72@gmail.com</p>
-<br>
-<a class="btn" href="https://wa.me/9587105880">
-Book on WhatsApp
-</a>
-</section>
-
-<footer>
-<p>© 2027 Mamta Tailors | All Rights Reserved</p>
-<p>Designed with ✂ and Style</p>
-</footer>
+<script src="script.js"></script>
 
 </body>
 </html>
